@@ -1,5 +1,5 @@
 {{-- Cabecera principal --}}
-<header class="w-full border-b border-[#f1e5e8] bg-[#fffafb]">
+<header class="w-full border-b border-[#f1e5e8] bg-marco">
     <div
         class="mx-auto flex max-w-[1200px] flex-col items-center gap-4 px-4 py-3 md:flex-row md:justify-between md:px-5">
         {{-- Logo --}}
@@ -12,13 +12,14 @@
 
         {{-- Menu principal --}}
         <div class="w-full md:flex-1 flex justify-center">
-            <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-[25px] text-sm sm:text-base">
-                <a href="{{ url('/') }}"
-                    class="{{ Request::is('/') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Mercado</a>
-                <a href="{{ url('/trades') }}"
-                    class="{{ request()->routeIs('trades.*') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Tradeos</a>
-                <a href="{{ url('/listings') }}"
-                    class="{{ Request::is('listings') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Anuncios</a>
+            <nav aria-label="Men&uacute; principal" class="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-[25px]">
+                @foreach (['home' => ['Mercado', 'home'], 'trades.index' => ['Tradeos', 'trades.*'], 'listings.index' => ['Anuncios', 'listings.*']] as $ruta => [$texto, $seccion])
+                    <a href="{{ route($ruta) }}" data-texto="{{ $texto }}"
+                        @if (request()->routeIs($ruta)) aria-current="page" @endif
+                        class="enlace-menu-principal transition-colors {{ request()->routeIs($seccion) ? 'font-bold text-[#8f4659]' : 'font-normal text-[#3f3034] hover:font-bold hover:text-[#8f4659] focus-visible:font-bold focus-visible:text-[#8f4659]' }}">
+                        <span>{{ $texto }}</span>
+                    </a>
+                @endforeach
             </nav>
         </div>
 
@@ -27,11 +28,11 @@
             @guest
                 <div class="flex items-center gap-1 sm:gap-2">
                     <a href="{{ route('login') }}"
-                        class="rounded-full bg-transparent px-8 py-3 text-sm font-bold text-[#8f4659] transition-colors duration-300 hover:bg-[#8f4659] hover:text-white sm:px-2 sm:text-base">
+                        class="boton-accion">
                         Iniciar sesión
                     </a>
                     <a href="{{ route('register') }}"
-                        class="rounded-full bg-transparent px-8 py-3 text-sm font-bold text-[#8f4659] transition-colors duration-300 hover:bg-[#8f4659] hover:text-white sm:px-2 sm:text-base">
+                        class="boton-accion">
                         Regístrate
                     </a>
                 </div>
@@ -52,7 +53,7 @@
                         <form action="{{ route('logout') }}" method="POST" class="m-0">
                             @csrf
                             <button type="submit"
-                                class="rounded-lg bg-[#8f4659] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#743647] sm:text-sm">Cerrar sesión</button>
+                                class="boton-accion">Cerrar sesi&oacute;n</button>
                         </form>
                     @endif
                 </div>

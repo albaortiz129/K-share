@@ -26,7 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/perfil', [ControladorUsuarios::class, 'index'])->name('profile.index');
     Route::get('/perfil/editar', [ControladorUsuarios::class, 'edit'])->name('profile.edit');
     Route::patch('/perfil', [ControladorUsuarios::class, 'update'])->name('profile.update');
-    Route::view('/perfil/seguridad', 'perfil.seguridad')->name('profile.security');
+    Route::redirect('/perfil/seguridad', '/perfil/editar#contrasena')->name('profile.security');
+    Route::patch('/perfil/correo', [ControladorUsuarios::class, 'actualizarCorreo'])
+        ->middleware('throttle:5,1')->name('profile.email');
     Route::patch('/perfil/contrasena', [ControladorUsuarios::class, 'actualizarContrasena'])
         ->middleware('throttle:5,1')->name('profile.password');
 });

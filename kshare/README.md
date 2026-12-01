@@ -1,59 +1,28 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# K-Share
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Web para publicar, intercambiar y buscar photocards de K-pop. El chat sirve para acordar pagos y envíos entre coleccionistas; la web no procesa esos pagos ni organiza los envíos.
 
-## About Laravel
+## Arrancar en local
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Abre PowerShell en la carpeta que contiene `artisan` y `package.json` y enciende MySQL en XAMPP. La base de datos local se llama `kshare`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Si ya tienes el proyecto instalado, ejecuta `php artisan serve` y, en otra terminal, `npm.cmd run dev`. Abre [K-Share en local](http://127.0.0.1:8000).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Para preparar una copia nueva:
 
-## Learning Laravel
+1. Ejecuta `composer install` y `npm.cmd install`.
+2. Crea el archivo `.env` a partir de `.env.example`. Configura la conexión a MySQL y ejecuta `php artisan key:generate` solo en la copia nueva.
+3. Ejecuta `php artisan migrate` para crear las tablas y `php artisan storage:link` para que se vean las fotos subidas.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+En Contacto solo aparece un correo de soporte si configuras `SUPPORT_EMAIL` en `.env`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Dónde está cada cosa
 
-## Laravel Sponsors
+- `routes/web.php`: rutas de navegación y acciones de formularios.
+- `app/Http/Controllers`: controladores de inicio, anuncios, intercambios, mensajes, favoritos y perfil.
+- `resources/views`: plantillas Blade. Las secciones están en carpetas como `inicio`, `anuncios`, `intercambios`, `mensajes` y `perfil`.
+- `resources/css/app.css`: fuente, colores y estilos compartidos, incluida la clase `boton-accion`.
+- `lang/es`: mensajes de validación y paginación en español.
+- `tests/Feature`: pruebas de los recorridos principales.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Ejecuta `php artisan test` para lanzar las pruebas con SQLite en memoria. `npm.cmd run build` compila los estilos y el JavaScript.

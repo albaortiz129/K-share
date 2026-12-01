@@ -8,8 +8,8 @@
     <img src="{{ asset('imagenes/' . $imagen) }}" alt="" width="20" height="20" class="size-5 object-contain">
     @if ($badge !== null)
         <span data-unread-badge aria-hidden="true" @if (! $badge) hidden @endif
-            class="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#8f4659] px-0.5 text-[9px] leading-none font-bold text-white ring-1 ring-[#fffafb]">
-            {{ $badge > 99 ? '99+' : $badge }}
+            class="absolute -top-1 -right-1 grid min-w-6 place-items-center rounded-full bg-[#8f4659] px-1 font-bold text-white ring-1 ring-marco">
+            {{ $badge> 99 ? '99+' : $badge }}
         </span>
     @endif
 </a>

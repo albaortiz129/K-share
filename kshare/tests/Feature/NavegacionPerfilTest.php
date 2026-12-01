@@ -25,7 +25,11 @@ class NavegacionPerfilTest extends TestCase
             ->assertSee(asset('imagenes/logo.svg'));
 
         $this->get(route('profile.index'))->assertOk()->assertSee('@' . $user->username)
-            ->assertSee($user->email)->assertSee(route('listings.mine'))->assertSee(route('trades.mine'));
+            ->assertDontSee($user->email)->assertSee(route('listings.mine'))->assertSee(route('trades.mine'))
+            ->assertSeeInOrder(['Mi perfil', 'biograf', 'Mi actividad'])
+            ->assertSee(asset('imagenes/logo.svg'));
+        $this->get(route('profile.edit'))->assertOk()->assertSee($user->email)
+            ->assertSee(route('profile.email'))->assertSee(route('profile.password'));
     }
 
     public function test_profile_edit_updates_only_the_signed_in_users_profile_fields(): void

@@ -153,6 +153,8 @@ class ControladorAnuncios extends Controller
             'image_url.required_without' => 'Adjunta una imagen o pega su enlace.',
             'image_url.url' => "El enlace de la imagen debe empezar por http:// o https:// y ser una URL v\u{00E1}lida.",
             'image_url.max' => 'El enlace de la imagen no puede superar los 255 caracteres.',
+            'price.decimal' => "El precio admite como m\u{00E1}ximo dos decimales.",
+            'price.between' => 'El precio debe estar entre 0 y 999.999,99.',
         ]);
 
         $uploadedPath = $request->file('image')?->store('photocards', 'public');

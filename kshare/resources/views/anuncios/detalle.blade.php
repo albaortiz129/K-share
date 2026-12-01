@@ -13,10 +13,10 @@
             : ($image ? asset($image) : asset('imagenes/logo.svg'));
     @endphp
 
-    <section class="bg-[#fff8fa] px-4 py-8 text-[#8f4659] sm:px-6 sm:py-12">
+    <section class="px-4 py-8 text-[#8f4659] sm:px-6 sm:py-12">
         <div class="mx-auto max-w-[1050px]">
             <a href="{{ route('listings.index') }}"
-                class="mb-5 inline-flex text-sm font-bold text-[#8f4659] hover:underline">
+                class="mb-5 inline-flex font-bold text-[#8f4659] hover:underline">
                 &larr; Volver a anuncios
             </a>
 
@@ -30,12 +30,12 @@
                 {{-- Informacion completa del anuncio. --}}
                 <div class="min-w-0">
                     @if ($card?->rarity)
-                        <span class="inline-block max-w-full rounded-full bg-[#fce6ed] px-3 py-1.5 text-xs font-bold break-words uppercase">
+                        <span class="inline-block max-w-full rounded-full bg-[#fce6ed] px-3 py-1.5 font-bold break-words">
                             {{ $card->rarity }}
                         </span>
                     @endif
 
-                    <h1 class="mt-3 text-3xl leading-tight font-bold break-words text-[#1f171a] md:text-4xl">
+                    <h1 class="mt-3 font-bold break-words text-[#1f171a]">
                         {{ $card?->idol_name ?? 'Photocard' }}
                     </h1>
 
@@ -43,39 +43,39 @@
                         {{ $card?->group_name ?? 'K-Share' }} &middot; {{ $card?->album_era ?? 'Era sin indicar' }}
                     </p>
 
-                    <strong class="mt-4 block text-2xl font-bold break-words">
-                        {{ number_format($listing->price, 2) }} {{ $listing->currency }}
+                    <strong class="mt-4 block font-bold break-words">
+                        {{ number_format($listing->price, 2, ',', '.') }} {{ $listing->currency }}
                     </strong>
 
                     @if ($listing->description)
                         <div class="mt-5 border-y border-[#f1e5e8] py-4">
-                            <h2 class="mb-1 text-sm font-bold">Descripci&oacute;n</h2>
-                            <p class="text-sm break-words whitespace-pre-line text-[#5c4046]">
+                            <h2 class="mb-1 font-bold">Descripci&oacute;n</h2>
+                            <p class="break-words whitespace-pre-line text-[#5c4046]">
                                 {{ $listing->description }}
                             </p>
                         </div>
                     @endif
 
-                    <p class="mt-4 text-sm break-words text-[#5c4046]">
+                    <p class="mt-4 break-words text-[#5c4046]">
                         Publicado por {{ $listing->user?->username ?? 'usuario' }}
                     </p>
 
                     @if ($listing->is_sold)
-                        <p class="mt-3 text-sm font-bold text-[#5c4046]">Vendido</p>
+                        <p class="mt-3 font-bold text-[#5c4046]">Vendido</p>
                     @endif
 
                     <div class="mt-5 flex flex-wrap items-center gap-3">
                         @if (auth()->id() === (int) $listing->user_id)
-                            <a href="{{ route('listings.mine') }}" class="text-sm font-bold text-[#8f4659] underline">
+                            <a href="{{ route('listings.mine') }}" class="boton-accion">
                                 Mis anuncios
                             </a>
                         @elseif (! $listing->is_sold && $listing->user && strcasecmp($listing->user->email, 'demo@kshare.test') !== 0)
                             <a href="{{ route('messages.show', $listing->user) }}"
-                                class="inline-flex rounded-full bg-[#8f4659] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#743647]">
+                                class="boton-accion">
                                 Contactar
                             </a>
                         @endif
-                        <x-boton-favorito :listing="$listing" :saved="$isSaved" />
+                        <x-boton-favorito :listing="$listing" :saved="$isSaved" imagen="fav_anuncios.svg" />
                     </div>
                 </div>
             </article>

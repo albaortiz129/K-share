@@ -1,10 +1,10 @@
 @extends('plantillas.principal')
 
-@section('titulo', $registering ? 'Registro - K-Share' : 'Iniciar sesion - K-Share')
+@section('titulo', $registering ? 'Registro - K-Share' : "Iniciar sesi\u{00F3}n - K-Share")
 
 @section('contenido')
     <section class="mx-auto my-12 w-full max-w-md px-4">
-        <h1 class="mb-6 text-3xl font-bold text-[#8f4659]">
+        <h1 class="mb-6 font-bold text-[#8f4659]">
             @if ($registering)
                 Crear cuenta
             @else
@@ -17,7 +17,7 @@
             @csrf
 
             @if ($errors->any())
-                <ul role="alert" class="grid gap-1 text-sm text-[#8f4659]">
+                <ul role="alert" class="grid gap-1 text-[#8f4659]">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -58,7 +58,7 @@
                 </label>
             @endif
 
-            <button type="submit" class="rounded-full bg-[#8f4659] px-4 py-2 font-semibold text-white hover:bg-[#743647]">
+            <button type="submit" class="boton-accion">
                 {{ $registering ? 'Crear cuenta' : 'Entrar' }}
             </button>
         </form>

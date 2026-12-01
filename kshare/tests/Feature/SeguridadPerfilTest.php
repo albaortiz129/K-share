@@ -19,20 +19,22 @@ class SeguridadPerfilTest extends TestCase
         $this->get(route('profile.security'))->assertRedirect(route('login'));
         $this->patch(route('profile.password'), [])->assertRedirect(route('login'));
 
-        $this->withoutVite()->actingAs($user)->get(route('profile.security'))->assertOk()
+        $this->withoutVite()->actingAs($user)->get(route('profile.security'))
+            ->assertRedirect(route('profile.edit') . '#contrasena');
+        $this->get(route('profile.edit'))->assertOk()
             ->assertSee('autocomplete="current-password"', false);
         $this->patch(route('profile.password'), [
             'current_password' => 'incorrecta',
             'password' => 'nueva12345',
             'password_confirmation' => 'nueva12345',
-        ])->assertSessionHasErrors('current_password')
+        ])->assertSessionHasErrorsIn('contrasena', 'current_password')
             ->assertSessionMissing('_old_input.current_password')
             ->assertSessionMissing('_old_input.password');
         $this->patch(route('profile.password'), [
             'current_password' => 'anterior123',
             'password' => 'nueva12345',
             'password_confirmation' => 'otra12345',
-        ])->assertSessionHasErrors('password');
+        ])->assertSessionHasErrorsIn('contrasena', 'password');
         $this->assertTrue(Hash::check('anterior123', $user->fresh()->password));
     }
 
@@ -44,7 +46,7 @@ class SeguridadPerfilTest extends TestCase
             'current_password' => 'anterior123',
             'password' => 'nueva12345',
             'password_confirmation' => 'nueva12345',
-        ])->assertRedirect(route('profile.security'));
+        ])->assertRedirect(route('profile.edit') . '#contrasena');
         $this->assertAuthenticatedAs($user);
         $this->assertTrue(Hash::check('nueva12345', $user->fresh()->password));
         $this->assertNotSame($originalToken, $user->fresh()->getRememberToken());
@@ -81,6 +83,48 @@ class SeguridadPerfilTest extends TestCase
         $this->post(route('profile.update'), $datos + ['quitar_foto' => '1'])->assertRedirect(route('profile.index'));
         $this->assertNull($user->fresh()->profile_image);
         Storage::disk('public')->assertMissing($segunda);
+    }
+
+    public function test_email_change_requires_a_password_and_a_unique_confirmed_address(): void
+    {
+        $user = User::factory()->create(['email' => 'anterior@example.test', 'password' => 'anterior123']);
+        $other = User::factory()->create(['email' => 'ocupado@example.test']);
+        $this->patch(route('profile.email'), [])->assertRedirect(route('login'));
+        $this->actingAs($user)->patch(route('profile.email'), [
+            'email' => 'nuevo@example.test',
+            'email_confirmation' => 'nuevo@example.test',
+            'current_password' => 'incorrecta',
+        ])->assertSessionHasErrorsIn('correo', 'current_password')
+            ->assertSessionMissing('_old_input.current_password');
+
+        $this->patch(route('profile.email'), [
+            'email' => $other->email,
+            'email_confirmation' => $other->email,
+            'current_password' => 'anterior123',
+        ])->assertSessionHasErrorsIn('correo', 'email');
+        $this->patch(route('profile.email'), [
+            'email' => 'nuevo@example.test',
+            'email_confirmation' => 'distinto@example.test',
+            'current_password' => 'anterior123',
+        ])->assertSessionHasErrorsIn('correo', 'email');
+        $this->assertSame('anterior@example.test', $user->fresh()->email);
+    }
+
+    public function test_email_change_updates_the_login_without_changing_the_password(): void
+    {
+        $user = User::factory()->create(['email' => 'anterior@example.test', 'password' => 'anterior123']);
+        $this->actingAs($user)->patch(route('profile.email'), [
+            'email' => 'nuevo@example.test',
+            'email_confirmation' => 'nuevo@example.test',
+            'current_password' => 'anterior123',
+        ])->assertRedirect(route('profile.edit') . '#correo');
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'nuevo@example.test', 'email_verified_at' => null]);
+        $this->post(route('logout'));
+        $this->post(route('login.store'), ['email' => 'anterior@example.test', 'password' => 'anterior123'])
+            ->assertSessionHasErrors('email');
+        $this->post(route('login.store'), ['email' => 'nuevo@example.test', 'password' => 'anterior123'])
+            ->assertRedirect(route('home'));
+        $this->assertAuthenticatedAs($user);
     }
 
     private function png(): UploadedFile

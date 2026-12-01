@@ -4,9 +4,9 @@
 @section('titulo', 'Crear anuncio - K-Share')
 
 @section('contenido')
-    <section style="background-color: #fff8fa; color: #8f4659; padding: 60px 32px;">
+    <section class="px-4 py-8 text-[#8f4659] sm:px-8 sm:py-12">
         <div style="max-width: 760px; margin: 0 auto; background-color: #ffffff; border-radius: 28px; padding: 36px; box-shadow: 0 18px 35px rgba(143, 70, 89, 0.10);">
-            <h1 style="font-size: 34px; font-weight: 800; margin: 0 0 10px;">Crear anuncio</h1>
+            <h1 style="font-weight: 700; margin: 0 0 10px;">Crear anuncio</h1>
             <p style="color: #5c4046; margin: 0 0 30px;">Rellena los datos de la photocard que quieres publicar.</p>
 
             {{-- multipart/form-data permite enviar archivos junto con los campos de texto. --}}
@@ -22,7 +22,7 @@
                 </label>
 
                 <label style="display: grid; gap: 7px; font-weight: 700;">
-                    Idol
+                    Artista
                     <input type="text" name="idol_name" value="{{ old('idol_name') }}" required
                         style="border: 2px solid #ffb6c8; border-radius: 18px; padding: 12px 16px; color: #3f3034;">
                 </label>
@@ -68,7 +68,7 @@
                 @endif
 
                 <button type="submit"
-                    style="justify-self: start; border: 0; border-radius: 999px; background-color: #8f4659; color: #ffffff; padding: 13px 28px; font-weight: 800; cursor: pointer;">
+                    class="boton-accion justify-self-start">
                     Publicar anuncio
                 </button>
             </form>

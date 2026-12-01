@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Listing;
 use App\Models\Trade;
 use App\Models\User;
+use App\Reglas\LongitudContrasena;
 use App\Utilidades\FavoritosAnuncios;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -137,19 +138,48 @@ class ControladorUsuarios extends Controller
         return redirect()->route('profile.index')->with('status', 'Perfil actualizado.');
     }
 
+    public function actualizarCorreo(Request $request)
+    {
+        $user = $request->user();
+        $ocupado = "Ese correo ya est\u{00E1} asociado a otra cuenta.";
+        $validated = $request->validateWithBag('correo', [
+            'email' => ['bail', 'required', 'email', 'max:255', 'confirmed', Rule::unique('users')->ignore($user->id)],
+            'current_password' => ['bail', 'required', 'string', 'max:72', 'current_password'],
+        ], [
+            'email.required' => 'Escribe el correo nuevo.',
+            'email.email' => "Escribe un correo v\u{00E1}lido.",
+            'email.max' => 'El correo no puede superar los 255 caracteres.',
+            'email.confirmed' => "La confirmaci\u{00F3}n no coincide con el correo nuevo.",
+            'email.unique' => $ocupado,
+            'current_password.required' => "Escribe tu contrase\u{00F1}a actual.",
+            'current_password.current_password' => "La contrase\u{00F1}a actual no es correcta.",
+        ]);
+
+        if (strcasecmp($user->email, $validated['email']) === 0) {
+            return redirect()->to(route('profile.edit') . '#correo')->with('estado_correo', 'El correo no ha cambiado.');
+        }
+
+        // La verificacion de la direccion anterior no se traslada a la nueva.
+        $user->email = $validated['email'];
+        $user->email_verified_at = null;
+        $user->setRememberToken(Str::random(60));
+
+        try {
+            $user->save();
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['email' => $ocupado])->errorBag('correo');
+        }
+
+        $request->session()->regenerate(true);
+
+        return redirect()->to(route('profile.edit') . '#correo')->with('estado_correo', 'Correo de acceso actualizado.');
+    }
+
     public function actualizarContrasena(Request $request)
     {
-        $validated = $request->validate([
+        $validated = $request->validateWithBag('contrasena', [
             'current_password' => ['bail', 'required', 'string', 'max:72', 'current_password'],
-            'password' => [
-                'bail', 'required', 'string', 'min:8', 'confirmed', 'different:current_password',
-                function ($attribute, $value, $fail) {
-                    // Bcrypt solo utiliza los primeros 72 bytes.
-                    if (strlen($value) > 72) {
-                        $fail("La contrase\u{00F1}a nueva no puede superar los 72 bytes.");
-                    }
-                },
-            ],
+            'password' => ['bail', 'required', 'string', 'min:8', new LongitudContrasena, 'confirmed', 'different:current_password'],
         ], [
             'current_password.required' => "Escribe tu contrase\u{00F1}a actual.",
             'current_password.current_password' => "La contrase\u{00F1}a actual no es correcta.",
@@ -166,7 +196,7 @@ class ControladorUsuarios extends Controller
         $user->save();
         $request->session()->regenerate(true);
 
-        return redirect()->route('profile.security')->with('status', "Contrase\u{00F1}a actualizada.");
+        return redirect()->to(route('profile.edit') . '#contrasena')->with('estado_contrasena', "Contrase\u{00F1}a actualizada.");
     }
 
     /**

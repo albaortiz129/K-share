@@ -22,29 +22,29 @@
     </div>
 
     <div class="flex grow flex-col px-1 pt-2.5 pb-1">
-        <{{ $encabezado }} class="text-[17px] leading-tight font-bold break-words text-[#1f171a]">
+        <{{ $encabezado }} class="font-bold break-words text-[#1f171a]">
             <a href="{{ $enlace }}" class="line-clamp-2 hover:underline">{{ $titulo }}</a>
         </{{ $encabezado }}>
-        <p class="mt-1 line-clamp-2 text-[13px] leading-snug break-words text-[#5c4046]">
+        <p class="mt-1 line-clamp-2 break-words text-[#5c4046]">
             {{ $carta?->group_name ?? 'K-Share' }} &middot; {{ $carta?->album_era ?? 'Era sin indicar' }}
         </p>
 
         @if (! $novedad && $listing->description)
-            <p class="mt-2 line-clamp-2 text-[13px] leading-snug break-words text-[#5c4046]">{{ $listing->description }}</p>
+            <p class="mt-2 line-clamp-2 break-words text-[#5c4046]">{{ $listing->description }}</p>
         @endif
 
         <div class="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 pt-3">
-            <strong class="min-w-0 text-lg leading-tight font-bold break-words text-[#8f4659] tabular-nums">
-                {{ number_format($listing->price, 2) }} <span class="text-xs">{{ $listing->currency }}</span>
+            <strong class="min-w-0 font-bold break-words text-[#8f4659]">
+                {{ number_format($listing->price, 2, ',', '.') }} <span>{{ $listing->currency }}</span>
             </strong>
             @if ($carta?->rarity)
-                <span class="max-w-full truncate rounded-full bg-[#fce6ed] px-2 py-0.5 text-xs leading-tight font-semibold text-[#743647]"
+                <span class="max-w-full truncate rounded-full bg-[#fce6ed] px-2 py-0.5 font-bold text-[#743647]"
                     title="{{ $carta->rarity }}">{{ $carta->rarity }}</span>
             @endif
         </div>
 
         @if (! $novedad)
-            <p class="mt-2 line-clamp-2 border-t border-[#f1e5e8] pt-2 text-[13px] leading-snug break-words text-[#5c4046]">
+            <p class="mt-2 line-clamp-2 border-t border-[#f1e5e8] pt-2 break-words text-[#5c4046]">
                 Publicado por {{ $listing->user?->username ?? 'usuario' }}
             </p>
         @endif

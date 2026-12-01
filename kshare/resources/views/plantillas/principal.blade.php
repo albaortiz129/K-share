@@ -17,7 +17,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex min-h-screen flex-col overflow-x-hidden font-sans">
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-white font-sans texto-uniforme">
     {{-- Cabecera comun: logo, menu y botones de autenticacion --}}
     @include('components.cabecera')
 

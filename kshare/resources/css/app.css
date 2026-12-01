@@ -8,6 +8,93 @@
 @theme {
     --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-marco: #fffafb;
+    --color-accion: #8f4659;
+    --color-accion-hover: #743647;
+}
+
+/* Paleta compartida por los botones y enlaces que ejecutan una accion. */
+.boton-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-accion);
+    border-radius: 9999px;
+    background-color: var(--color-accion);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.boton-accion:hover,
+.boton-accion:focus-visible {
+    border-color: var(--color-accion-hover);
+    background-color: var(--color-accion-hover);
+}
+
+.boton-accion:focus-visible {
+    outline: 2px solid var(--color-accion);
+    outline-offset: 2px;
+}
+
+/* El texto visible comparte tamano y altura de linea en todas las pantallas. */
+.texto-uniforme {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* La paginacion de Laravel incluye sus propias clases de tipografia. */
+.paginacion-uniforme :where(*) {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+}
+
+.paginacion-uniforme [aria-current="page"] {
+    font-weight: 700;
+}
+
+.paginacion-uniforme a {
+    border-color: var(--color-accion);
+    background-color: var(--color-accion);
+    color: #fff;
+}
+
+.paginacion-uniforme a:hover,
+.paginacion-uniforme a:focus-visible {
+    border-color: var(--color-accion-hover);
+    background-color: var(--color-accion-hover);
+    color: #fff;
+}
+
+.paginacion-uniforme a:focus-visible {
+    outline: 2px solid var(--color-accion);
+    outline-offset: 2px;
+}
+
+/* Reserva el ancho de la palabra en negrita sin mostrar una segunda copia. */
+.enlace-menu-principal {
+    display: inline-grid;
+    justify-items: center;
+}
+
+.enlace-menu-principal::before,
+.enlace-menu-principal > span {
+    grid-area: 1 / 1;
+}
+
+.enlace-menu-principal::before {
+    content: attr(data-texto);
+    font-weight: 700;
+    visibility: hidden;
 }
 
 /* Mantiene dos columnas en moviles y evita que una sola tarjeta llene el listado. */

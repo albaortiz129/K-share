@@ -35,7 +35,8 @@ class FavoritosAnunciosTest extends TestCase
 
         $this->get(route('home'))->assertOk()->assertSee('Quitar de favoritos');
         $this->get($market)->assertOk()->assertSee('Quitar de favoritos');
-        $this->get(route('listings.show', $listing))->assertOk()->assertSee('Quitar de favoritos');
+        $this->get(route('listings.show', $listing))->assertOk()->assertSee('Quitar de favoritos')
+            ->assertSee(asset('imagenes/fav_anuncios.svg'))->assertSee('12,50');
 
         $listing->update(['is_sold' => true]);
         $this->get(route('favorites.index'))->assertOk()->assertSee('Nayeon')->assertSee('Vendido');

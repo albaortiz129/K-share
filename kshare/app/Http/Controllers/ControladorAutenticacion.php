@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Reglas\LongitudContrasena;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -15,7 +16,7 @@ class ControladorAutenticacion extends Controller
             'username' => ['required', 'alpha_dash:ascii', 'max:30', 'unique:users,username'],
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'max:72', 'confirmed'],
+            'password' => ['bail', 'required', 'string', 'min:8', new LongitudContrasena, 'confirmed'],
         ]);
 
         $this->rejectDemoAccount($validated['email']);

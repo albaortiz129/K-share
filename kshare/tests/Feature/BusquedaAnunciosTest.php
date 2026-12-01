@@ -59,7 +59,8 @@ class BusquedaAnunciosTest extends TestCase
 
         $filters = ['q' => 'Nayeon', 'group' => 'Twice', 'sort' => 'price_asc'];
         $this->withoutVite()->get(route('listings.index', $filters))
-            ->assertOk()->assertSee(route('listings.index', $filters + ['page' => 2]));
+            ->assertOk()->assertSee(route('listings.index', $filters + ['page' => 2]))
+            ->assertSee('Siguiente')->assertSee('Mostrando');
         $lastPage = $this->get(route('listings.index', $filters + ['page' => 2]))->assertOk();
         $this->assertCount(1, $lastPage->viewData('listings'));
         $this->assertEquals(21, $lastPage->viewData('listings')->first()->price);
