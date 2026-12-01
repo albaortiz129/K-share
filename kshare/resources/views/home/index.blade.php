@@ -80,25 +80,22 @@
 
                             <article
                                 style="background-color: #ffffff; border: 1px solid #f6dfe6; border-radius: 18px; padding: 8px; box-shadow: 0 10px 22px rgba(143, 70, 89, 0.08);">
-                                {{-- Imagen principal de la photocard. --}}
-                                <a href="{{ route('listings.show', $listing) }}"
-                                    style="position: relative; overflow: hidden; display: block; border-radius: 14px; background: linear-gradient(145deg, #ffe4ec, #f8edf1); aspect-ratio: 4 / 5; text-decoration: none;">
-                                    <img src="{{ $imageSrc }}" alt="{{ $card?->idol_name ?? 'Photocard' }}"
-                                        style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                                {{-- La foto y el corazon tienen acciones independientes. --}}
+                                <div class="relative">
+                                    <a href="{{ route('listings.show', $listing) }}"
+                                        style="position: relative; overflow: hidden; display: block; border-radius: 14px; background: linear-gradient(145deg, #ffe4ec, #f8edf1); aspect-ratio: 4 / 5; text-decoration: none;">
+                                        <img src="{{ $imageSrc }}" alt="{{ $card?->idol_name ?? 'Photocard' }}"
+                                            style="width: 100%; height: 100%; object-fit: cover; display: block;">
 
-                                    @if ($card?->rarity)
-                                        <span
-                                            style="position: absolute; left: 7px; bottom: 7px; border-radius: 999px; background-color: rgba(143, 70, 89, 0.92); color: #ffffff; padding: 3px 7px; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0;">
-                                            {{ $card->rarity }}
-                                        </span>
-                                    @endif
-
-                                    {{-- Boton de favorito. --}}
-                                    <button type="button" aria-label="Guardar anuncio"
-                                        style="position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border: 0; border-radius: 999px; background-color: rgba(255, 255, 255, 0.88); color: #8f4659; font-size: 16px; line-height: 26px; box-shadow: 0 6px 12px rgba(143, 70, 89, 0.12);">
-                                        &hearts;
-                                    </button>
-                                </a>
+                                        @if ($card?->rarity)
+                                            <span
+                                                style="position: absolute; left: 7px; bottom: 7px; border-radius: 999px; background-color: rgba(143, 70, 89, 0.92); color: #ffffff; padding: 3px 7px; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0;">
+                                                {{ $card->rarity }}
+                                            </span>
+                                        @endif
+                                    </a>
+                                    <x-listing-favorite :listing="$listing" :saved="(bool) $listing->favorite_id" class="absolute top-2 right-2" />
+                                </div>
 
                                 {{-- Informacion del anuncio. --}}
                                 <div style="padding: 8px 2px 0;">

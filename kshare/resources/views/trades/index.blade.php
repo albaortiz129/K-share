@@ -1,15 +1,23 @@
 @extends('layouts.app')
 
-@section('titulo', 'Tradeos - K-Share')
+@section('titulo', $managing ? 'Mis intercambios - K-Share' : 'Tradeos - K-Share')
 
 @section('contenido')
     <section class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <h1 class="text-3xl font-bold text-[#8f4659]">Tradeos</h1>
-            <a href="{{ route('trades.create') }}"
-                class="rounded-full bg-[#8f4659] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#743647]">
-                Publicar intercambio
-            </a>
+            <h1 class="text-3xl font-bold text-[#8f4659]">{{ $managing ? 'Mis intercambios' : 'Tradeos' }}</h1>
+            <div class="flex flex-wrap items-center gap-3">
+                @auth
+                    <a href="{{ route($managing ? 'trades.index' : 'trades.mine') }}"
+                        class="rounded-full border border-[#8f4659] px-4 py-2.5 text-sm font-semibold text-[#8f4659] hover:bg-[#fff0f4]">
+                        {{ $managing ? 'Ver tradeos' : 'Mis intercambios' }}
+                    </a>
+                @endauth
+                <a href="{{ route('trades.create') }}"
+                    class="rounded-full bg-[#8f4659] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#743647]">
+                    Publicar intercambio
+                </a>
+            </div>
         </div>
 
         @if (session('status'))
@@ -17,7 +25,15 @@
         @endif
 
         @if ($trades->isEmpty())
-            <p class="border-y border-[#f1e5e8] py-8 text-[#5c4046]">Todav&iacute;a no hay intercambios activos.</p>
+            <p class="border-y border-[#f1e5e8] py-8 text-[#5c4046]">
+                @if ($trades->total() > 0)
+                    No hay intercambios en esta p&aacute;gina.
+                @elseif ($managing)
+                    Todav&iacute;a no has publicado ning&uacute;n intercambio.
+                @else
+                    Todav&iacute;a no hay intercambios activos.
+                @endif
+            </p>
         @else
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($trades as $trade)
@@ -50,6 +66,27 @@
                         </div>
                         @if ($trade->description)
                             <p class="mt-3 border-t border-[#f1e5e8] pt-3 text-sm break-words whitespace-pre-line">{{ $trade->description }}</p>
+                        @endif
+                        @if ($managing)
+                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#f1e5e8] pt-3">
+                                <span class="text-xs font-bold {{ $trade->is_active ? 'text-[#28647a]' : 'text-[#5c4046]' }}">
+                                    {{ $trade->is_active ? 'Abierto' : 'Cerrado' }}
+                                </span>
+                                <form action="{{ route('trades.availability', $trade) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="is_active" value="{{ $trade->is_active ? '0' : '1' }}">
+                                    <button type="submit"
+                                        class="rounded-full border border-[#8f4659] px-4 py-2 text-xs font-semibold text-[#8f4659] hover:bg-[#fff0f4]">
+                                        {{ $trade->is_active ? 'Cerrar intercambio' : 'Reabrir intercambio' }}
+                                    </button>
+                                </form>
+                            </div>
+                        @elseif (auth()->id() !== (int) $trade->user_id)
+                            <a href="{{ route('messages.show', $trade->user_id) }}"
+                                class="mt-3 inline-flex rounded-full bg-[#8f4659] px-4 py-2 text-xs font-semibold text-white hover:bg-[#743647]">
+                                Contactar
+                            </a>
                         @endif
                     </article>
                 @endforeach

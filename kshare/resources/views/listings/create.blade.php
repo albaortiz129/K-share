@@ -9,8 +9,9 @@
             <h1 style="font-size: 34px; font-weight: 800; margin: 0 0 10px;">Crear anuncio</h1>
             <p style="color: #5c4046; margin: 0 0 30px;">Rellena los datos de la photocard que quieres publicar.</p>
 
-            {{-- El formulario envia los datos a ListingController@store. --}}
-            <form action="{{ route('listings.store') }}" method="POST" style="display: grid; gap: 18px;">
+            {{-- multipart/form-data permite enviar archivos junto con los campos de texto. --}}
+            <form action="{{ route('listings.store') }}" method="POST" enctype="multipart/form-data"
+                style="display: grid; gap: 18px;">
                 @csrf
 
                 {{-- Datos principales de la carta. --}}
@@ -34,18 +35,12 @@
                 </label>
 
                 <label style="display: grid; gap: 7px; font-weight: 700;">
-                    Album o era
+                    &Aacute;lbum o era
                     <input type="text" name="album_era" value="{{ old('album_era') }}" required
                         style="border: 2px solid #ffb6c8; border-radius: 18px; padding: 12px 16px; color: #3f3034;">
                 </label>
 
-                {{-- De momento se usa una URL de imagen. Mas adelante se puede cambiar a subida de archivo. --}}
-                <label style="display: grid; gap: 7px; font-weight: 700;">
-                    URL de imagen
-                    <input type="text" name="image_url" value="{{ old('image_url') }}" required
-                        placeholder="https://..."
-                        style="border: 2px solid #ffb6c8; border-radius: 18px; padding: 12px 16px; color: #3f3034;">
-                </label>
+                @include('listings.partials.image-fields')
 
                 {{-- Datos propios del anuncio. --}}
                 <label style="display: grid; gap: 7px; font-weight: 700;">
@@ -55,15 +50,15 @@
                 </label>
 
                 <label style="display: grid; gap: 7px; font-weight: 700;">
-                    Descripcion
+                    Descripci&oacute;n
                     <textarea name="description" rows="4"
                         style="border: 2px solid #ffb6c8; border-radius: 18px; padding: 12px 16px; color: #3f3034;">{{ old('description') }}</textarea>
                 </label>
 
                 {{-- Muestra errores de validacion si algun campo no pasa las reglas del controlador. --}}
                 @if ($errors->any())
-                    <div style="border: 1px solid #ffb6c8; border-radius: 18px; background-color: #fff0f4; padding: 14px 18px; color: #8f4659;">
-                        <strong>Revisa estos campos:</strong>
+                    <div role="alert" style="border: 1px solid #ffb6c8; border-radius: 18px; background-color: #fff0f4; padding: 14px 18px; color: #8f4659;">
+                        <strong>Revisa los siguientes campos:</strong>
                         <ul style="margin: 8px 0 0; padding-left: 20px;">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>

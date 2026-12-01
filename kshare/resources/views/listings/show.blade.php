@@ -60,11 +60,23 @@
                         Publicado por {{ $listing->user?->username ?? 'usuario' }}
                     </p>
 
-                    {{-- Boton temporal: mas adelante puede abrir chat o solicitud de compra/intercambio. --}}
-                    <button type="button"
-                        style="border: 0; border-radius: 999px; background-color: #8f4659; color: #ffffff; padding: 14px 28px; font-size: 15px; font-weight: 900; cursor: pointer;">
-                        Contactar
-                    </button>
+                    @if ($listing->is_sold)
+                        <p class="mb-4 text-sm font-bold text-[#5c4046]">Vendido</p>
+                    @endif
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        @if (auth()->id() === (int) $listing->user_id)
+                            <a href="{{ route('listings.mine') }}" class="text-sm font-bold text-[#8f4659] underline">
+                                Mis anuncios
+                            </a>
+                        @elseif (! $listing->is_sold && $listing->user && strcasecmp($listing->user->email, 'demo@kshare.test') !== 0)
+                            <a href="{{ route('messages.show', $listing->user) }}"
+                                class="inline-flex rounded-full bg-[#8f4659] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#743647]">
+                                Contactar
+                            </a>
+                        @endif
+                        <x-listing-favorite :listing="$listing" :saved="$isSaved" />
+                    </div>
                 </div>
             </article>
         </section>

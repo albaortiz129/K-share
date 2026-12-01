@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Photocard;
 use App\Models\Trade;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class TradeController extends Controller
@@ -14,22 +15,52 @@ class TradeController extends Controller
      */
     public function index()
     {
-        $trades = Trade::query()
+        return view('trades.index', ['trades' => $this->tradeCards(), 'managing' => false]);
+    }
+
+    public function mine(Request $request)
+    {
+        return view('trades.index', [
+            'trades' => $this->tradeCards($request->user()->id),
+            'managing' => true,
+        ]);
+    }
+
+    public function updateAvailability(Request $request, Trade $trade)
+    {
+        abort_unless($request->user()->id === (int) $trade->user_id, 403);
+        $request->validate(['is_active' => ['required', 'boolean']]);
+
+        $trade->is_active = $request->boolean('is_active');
+        $trade->save();
+
+        return redirect()->route('trades.mine')->with(
+            'status',
+            $trade->is_active ? 'Intercambio reabierto.' : 'Intercambio cerrado.',
+        );
+    }
+
+    private function tradeCards(?int $ownerId = null): LengthAwarePaginator
+    {
+        // El listado publico oculta los cerrados; el autor conserva su historial.
+        return Trade::query()
             ->join('users', 'users.id', '=', 'trades.user_id')
             ->join('photocards as have', 'have.id', '=', 'trades.have_card_id')
             ->join('photocards as want', 'want.id', '=', 'trades.want_card_id')
-            ->where('trades.is_active', true)
+            ->when(
+                $ownerId === null,
+                fn ($query) => $query->where('trades.is_active', true),
+                fn ($query) => $query->where('trades.user_id', $ownerId),
+            )
             ->latest('trades.created_at')
             ->orderByDesc('trades.id')
             ->paginate(12, [
-                'trades.id', 'trades.description', 'trades.created_at', 'users.username',
+                'trades.id', 'trades.user_id', 'trades.is_active', 'trades.description', 'trades.created_at', 'users.username',
                 'have.group_name as have_group', 'have.idol_name as have_idol',
                 'have.album_era as have_album', 'have.rarity as have_rarity', 'have.image_url as have_image',
                 'want.group_name as want_group', 'want.idol_name as want_idol',
                 'want.album_era as want_album', 'want.rarity as want_rarity', 'want.image_url as want_image',
             ]);
-
-        return view('trades.index', compact('trades'));
     }
 
     /**

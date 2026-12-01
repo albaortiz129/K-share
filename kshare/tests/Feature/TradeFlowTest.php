@@ -55,6 +55,31 @@ class TradeFlowTest extends TestCase
         $this->assertDatabaseCount('trades', 0);
     }
 
+    public function test_only_owner_can_close_and_reopen_a_trade_and_closed_trades_stay_in_management(): void
+    {
+        [$owner, $other] = User::factory()->count(2)->create()->all();
+        $this->get(route('trades.mine'))->assertRedirect(route('login'));
+        $this->withoutVite()->actingAs($owner)->post(route('trades.store'), $this->tradeData())
+            ->assertRedirect(route('trades.index'));
+        $trade = Trade::sole();
+
+        $this->actingAs($other)->get(route('trades.mine'))->assertOk()->assertDontSee('Nayeon');
+        $this->patch(route('trades.availability', $trade), ['is_active' => '0'])->assertForbidden();
+
+        $this->actingAs($owner)->get(route('trades.mine'))->assertOk()->assertSee('Cerrar intercambio');
+        $this->patch(route('trades.availability', $trade), ['is_active' => '0'])
+            ->assertRedirect(route('trades.mine'));
+        $this->assertDatabaseHas('trades', ['id' => $trade->id, 'is_active' => false]);
+        $this->get(route('trades.index'))->assertOk()->assertDontSee('Nayeon');
+        $this->get(route('trades.mine'))->assertOk()->assertSee('Nayeon')->assertSee('Reabrir intercambio');
+
+        $this->patch(route('trades.availability', $trade), ['is_active' => '1'])
+            ->assertRedirect(route('trades.mine'));
+        $this->get(route('trades.index'))->assertOk()->assertSee('Nayeon');
+        $this->assertDatabaseCount('trades', 1);
+        $this->assertDatabaseCount('photocards', 2);
+    }
+
     private function tradeData(): array
     {
         return [

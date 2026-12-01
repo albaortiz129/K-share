@@ -3,7 +3,10 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ListingController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\TradeController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 // Pagina principal de la web.
@@ -19,6 +22,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::view('/perfil', 'profile.index')->name('profile.index');
+    Route::get('/perfil/editar', [UserController::class, 'edit'])->name('profile.edit');
+    Route::patch('/perfil', [UserController::class, 'update'])->name('profile.update');
+});
 
 // Rutas de anuncios / marketplace.
 // /listings muestra la pagina de anuncios.
@@ -30,6 +38,17 @@ Route::get('/listings/create', [ListingController::class, 'create'])->middleware
 // POST /listings guarda el anuncio en la base de datos.
 Route::post('/listings', [ListingController::class, 'store'])->middleware('auth')->name('listings.store');
 
+// Gestion privada. La ruta fija va antes de /listings/{listing}.
+Route::middleware('auth')->group(function () {
+    Route::get('/listings/mine', [ListingController::class, 'mine'])->name('listings.mine');
+    Route::get('/listings/{listing}/edit', [ListingController::class, 'edit'])->name('listings.edit');
+    Route::patch('/listings/{listing}', [ListingController::class, 'update'])->name('listings.update');
+    Route::patch('/listings/{listing}/availability', [ListingController::class, 'updateAvailability'])
+        ->name('listings.availability');
+    Route::get('/favoritos', [WishlistController::class, 'index'])->name('favorites.index');
+    Route::patch('/listings/{listing}/favorite', [WishlistController::class, 'update'])->name('favorites.update');
+});
+
 // /listings/{listing} muestra el detalle de un anuncio concreto.
 Route::get('/listings/{listing}', [ListingController::class, 'show'])->name('listings.show');
 
@@ -37,6 +56,19 @@ Route::get('/listings/{listing}', [ListingController::class, 'show'])->name('lis
 Route::get('/trades', [TradeController::class, 'index'])->name('trades.index');
 Route::get('/trades/create', [TradeController::class, 'create'])->middleware('auth')->name('trades.create');
 Route::post('/trades', [TradeController::class, 'store'])->middleware('auth')->name('trades.store');
+Route::middleware('auth')->group(function () {
+    Route::get('/trades/mine', [TradeController::class, 'mine'])->name('trades.mine');
+    Route::patch('/trades/{trade}/availability', [TradeController::class, 'updateAvailability'])
+        ->name('trades.availability');
+});
+
+// La bandeja y los mensajes requieren una cuenta.
+Route::middleware('auth')->group(function () {
+    Route::get('/mensajes', [MessageController::class, 'index'])->name('messages.index');
+    Route::get('/mensajes/{recipient}', [MessageController::class, 'show'])->name('messages.show');
+    Route::post('/mensajes/{recipient}', [MessageController::class, 'store'])
+        ->middleware('throttle:20,1')->name('messages.store');
+});
 
 // Paginas informativas que se abren desde el footer.
 // Cada ruta carga directamente una vista Blade, sin controlador.

@@ -38,8 +38,19 @@
             @endguest
 
             @auth
-                <div class="flex flex-wrap items-center justify-center gap-3 md:justify-end">
-                    <span class="text-sm font-semibold text-[#8f4659] sm:text-base">{{ auth()->user()->username }}</span>
+                <div class="flex flex-wrap items-center justify-center gap-2 md:justify-end">
+                    <nav aria-label="Mi cuenta" class="flex items-center gap-1">
+                        <x-header-icon-link href="{{ route('favorites.index') }}" label="Favoritos" :active="request()->routeIs('favorites.index')">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+                        </x-header-icon-link>
+                        <x-header-icon-link href="{{ route('messages.index') }}" label="Mensajes" :active="request()->routeIs('messages.*')">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                        </x-header-icon-link>
+                        <x-header-icon-link href="{{ route('profile.index') }}" label="Mi perfil" :active="request()->routeIs('profile.index')">
+                            <path d="M20 21a8 8 0 0 0-16 0" />
+                            <circle cx="12" cy="8" r="5" />
+                        </x-header-icon-link>
+                    </nav>
 
                     @if (Route::has('logout'))
                         <form action="{{ route('logout') }}" method="POST" class="m-0">
