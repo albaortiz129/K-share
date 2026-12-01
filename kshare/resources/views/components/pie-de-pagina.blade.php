@@ -13,15 +13,15 @@
         {{-- Enlaces --}}
         <nav class="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm" aria-label="Enlaces del pie de pagina">
             <a
-                href="{{ url('/nosotros') }}"
+                href="{{ route('nosotros') }}"
                 class="font-medium transition-colors duration-300 hover:text-[#8f4659]"
             >Sobre nosotros</a>
             <a
-                href="{{ url('/faq') }}"
+                href="{{ route('faq') }}"
                 class="font-medium transition-colors duration-300 hover:text-[#8f4659]"
             >Preguntas frecuentes</a>
             <a
-                href="{{ url('/contacto') }}"
+                href="{{ route('contacto') }}"
                 class="font-medium transition-colors duration-300 hover:text-[#8f4659]"
             >Contacto</a>
         </nav>

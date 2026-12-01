@@ -4,7 +4,7 @@
 @section('titulo', 'Crear anuncio - K-Share')
 
 @section('contenido')
-    <section style="font-family: sans-serif; background-color: #fff8fa; color: #8f4659; padding: 60px 32px;">
+    <section style="background-color: #fff8fa; color: #8f4659; padding: 60px 32px;">
         <div style="max-width: 760px; margin: 0 auto; background-color: #ffffff; border-radius: 28px; padding: 36px; box-shadow: 0 18px 35px rgba(143, 70, 89, 0.10);">
             <h1 style="font-size: 34px; font-weight: 800; margin: 0 0 10px;">Crear anuncio</h1>
             <p style="color: #5c4046; margin: 0 0 30px;">Rellena los datos de la photocard que quieres publicar.</p>

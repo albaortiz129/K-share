@@ -23,9 +23,12 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [ControladorAutenticacion::class, 'logout'])->middleware('auth')->name('logout');
 Route::middleware('auth')->group(function () {
-    Route::view('/perfil', 'perfil.principal')->name('profile.index');
+    Route::get('/perfil', [ControladorUsuarios::class, 'index'])->name('profile.index');
     Route::get('/perfil/editar', [ControladorUsuarios::class, 'edit'])->name('profile.edit');
     Route::patch('/perfil', [ControladorUsuarios::class, 'update'])->name('profile.update');
+    Route::view('/perfil/seguridad', 'perfil.seguridad')->name('profile.security');
+    Route::patch('/perfil/contrasena', [ControladorUsuarios::class, 'actualizarContrasena'])
+        ->middleware('throttle:5,1')->name('profile.password');
 });
 
 // Rutas de anuncios / marketplace.

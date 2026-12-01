@@ -1,6 +1,13 @@
-@props(['listing', 'saved' => false])
+@props(['listing', 'saved' => false, 'imagen' => null])
 
-@php($label = $saved ? 'Quitar de favoritos' : 'Guardar en favoritos')
+@php
+    $label = $saved ? 'Quitar de favoritos' : 'Guardar en favoritos';
+    $estado = $saved ? 'bg-[#fce6ed] ring-2 ring-[#8f4659]' : 'bg-white hover:bg-[#fff0f4]';
+    $clases = 'grid place-items-center rounded-full text-[#8f4659] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f4659] '
+        . ($imagen ? 'group size-9' : 'size-8 border border-[#f1e5e8] text-xl leading-none ' . $estado);
+    // El SVG ya dibuja el borde; solo cambiamos el relleno segun el estado.
+    $relleno = $saved ? 'bg-[#f6c4d2]' : 'bg-white group-hover:bg-[#fff0f4]';
+@endphp
 
 <div {{ $attributes->class('inline-flex') }}>
     @auth
@@ -9,20 +16,26 @@
             @method('PATCH')
             <input type="hidden" name="saved" value="{{ $saved ? '0' : '1' }}">
             <button type="submit" aria-label="{{ $label }}" title="{{ $label }}"
-                class="grid size-8 cursor-pointer place-items-center rounded-full border border-[#f1e5e8] bg-white text-xl leading-none text-[#8f4659] hover:bg-[#fff0f4]">
-                <span aria-hidden="true">
-                    @if ($saved)
-                        &hearts;
-                    @else
-                        &#9825;
-                    @endif
-                </span>
+                class="cursor-pointer {{ $clases }}">
+                @if ($imagen)
+                    <img src="{{ asset('imagenes/' . $imagen) }}" alt="" width="26" height="26"
+                        class="block size-[26px] rounded-full object-contain {{ $relleno }}">
+                @elseif ($saved)
+                    <span aria-hidden="true">&hearts;</span>
+                @else
+                    <span aria-hidden="true">&#9825;</span>
+                @endif
             </button>
         </form>
     @else
         <a href="{{ route('login') }}" aria-label="Iniciar sesi&oacute;n para guardar en favoritos" title="Iniciar sesi&oacute;n para guardar en favoritos"
-            class="grid size-8 place-items-center rounded-full border border-[#f1e5e8] bg-white text-xl leading-none text-[#8f4659] hover:bg-[#fff0f4]">
-            <span aria-hidden="true">&#9825;</span>
+            class="{{ $clases }}">
+            @if ($imagen)
+                <img src="{{ asset('imagenes/' . $imagen) }}" alt="" width="26" height="26"
+                    class="block size-[26px] rounded-full object-contain {{ $relleno }}">
+            @else
+                <span aria-hidden="true">&#9825;</span>
+            @endif
         </a>
     @endauth
 </div>
