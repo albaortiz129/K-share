@@ -16,7 +16,7 @@
                 <a href="{{ url('/') }}"
                     class="{{ Request::is('/') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Mercado</a>
                 <a href="{{ url('/trades') }}"
-                    class="{{ Request::is('trades') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Tradeos</a>
+                    class="{{ request()->routeIs('trades.*') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Tradeos</a>
                 <a href="{{ url('/listings') }}"
                     class="{{ Request::is('listings') ? 'text-[#8f4659] font-bold' : 'text-[#3f3034] font-medium hover:text-[#8f4659] transition-colors duration-300' }}">Anuncios</a>
             </nav>
@@ -26,11 +26,11 @@
         <div class="w-full md:flex-[1.2] flex items-center justify-center md:justify-end">
             @guest
                 <div class="flex items-center gap-1 sm:gap-2">
-                    <a href="{{ url('/login') }}"
+                    <a href="{{ route('login') }}"
                         class="rounded-full bg-transparent px-8 py-3 text-sm font-bold text-[#8f4659] transition-colors duration-300 hover:bg-[#8f4659] hover:text-white sm:px-2 sm:text-base">
                         Iniciar sesión
                     </a>
-                    <a href="{{ url('/registro') }}"
+                    <a href="{{ route('register') }}"
                         class="rounded-full bg-transparent px-8 py-3 text-sm font-bold text-[#8f4659] transition-colors duration-300 hover:bg-[#8f4659] hover:text-white sm:px-2 sm:text-base">
                         Regístrate
                     </a>
@@ -39,8 +39,7 @@
 
             @auth
                 <div class="flex flex-wrap items-center justify-center gap-3 md:justify-end">
-                    <a href="{{ url('/perfil') }}"
-                        class="text-sm font-semibold text-[#8f4659] transition-colors hover:text-[#743647] sm:text-base">Mi perfil</a>
+                    <span class="text-sm font-semibold text-[#8f4659] sm:text-base">{{ auth()->user()->username }}</span>
 
                     @if (Route::has('logout'))
                         <form action="{{ route('logout') }}" method="POST" class="m-0">
