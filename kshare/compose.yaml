@@ -1,0 +1,53 @@
+name: kshare
+
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env.docker
+        required: false
+    environment:
+      APP_NAME: K-Share
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://127.0.0.1:${KSHARE_PORT:-8090}
+      DB_CONNECTION: mysql
+      DB_HOST: base
+      DB_PORT: "3306"
+      DB_DATABASE: kshare
+      DB_USERNAME: kshare
+      DB_PASSWORD: kshare_local
+      DB_URL: ""
+    ports:
+      - "127.0.0.1:${KSHARE_PORT:-8090}:8000"
+    volumes:
+      - archivos:/app/storage
+    depends_on:
+      base:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 3s
+      start_period: 20s
+      retries: 12
+
+  base:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: kshare
+      MARIADB_USER: kshare
+      MARIADB_PASSWORD: kshare_local
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 20
+
+volumes:
+  archivos:
+  datos:

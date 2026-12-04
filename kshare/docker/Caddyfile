@@ -1,0 +1,27 @@
+{$KSHARE_DOMINIO} {
+    root * /app/public
+    encode zstd gzip
+
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Strict-Transport-Security "max-age=31536000"
+        Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    }
+
+    # Las fotos se sirven como archivos: nunca pasan a PHP.
+    handle_path /storage/* {
+        root * /archivos/app/public
+        file_server {
+            hide .*
+        }
+    }
+
+    handle {
+        php_fastcgi app:9000
+        file_server {
+            hide .*
+        }
+    }
+}

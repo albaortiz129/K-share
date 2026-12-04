@@ -39,6 +39,11 @@
     background-color: var(--color-accion-hover);
 }
 
+.panel-soporte {
+    width: min(23rem, calc(100vw - 2rem));
+    max-height: min(30rem, calc(100dvh - 5.5rem));
+}
+
 .boton-accion:focus-visible {
     outline: 2px solid var(--color-accion);
     outline-offset: 2px;

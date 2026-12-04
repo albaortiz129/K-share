@@ -12,6 +12,10 @@
             @endif
         </h1>
 
+        @if (session('status'))
+            <p role="status" class="mb-4 font-bold text-[#8f4659]">{{ session('status') }}</p>
+        @endif
+
         <form method="POST" action="{{ route($registering ? 'register.store' : 'login.store') }}"
             class="grid gap-4 rounded-lg border border-[#f1e5e8] bg-white p-5 text-[#3f3034]">
             @csrf
@@ -56,6 +60,10 @@
                     <input type="password" name="password_confirmation" autocomplete="new-password" minlength="8"
                         maxlength="72" required class="rounded-lg border border-[#c99eaa] px-3 py-2">
                 </label>
+            @else
+                <a href="{{ route('password.request') }}" class="w-fit text-[#8f4659] underline">
+                    &iquest;Has olvidado tu contrase&ntilde;a?
+                </a>
             @endif
 
             <button type="submit" class="boton-accion">
@@ -63,12 +71,12 @@
             </button>
         </form>
 
-        <a href="{{ route($registering ? 'login' : 'register') }}" class="mt-4 inline-block text-[#8f4659] underline">
-            @if ($registering)
-                Ya tengo cuenta
-            @else
-                Crear una cuenta
-            @endif
-        </a>
+        @if ($registering || config('kshare.registro_abierto'))
+            <a href="{{ route($registering ? 'login' : 'register') }}" class="mt-4 inline-block text-[#8f4659] underline">
+                {{ $registering ? 'Ya tengo cuenta' : 'Crear una cuenta' }}
+            </a>
+        @else
+            <p class="mt-4 text-[#5c4046]">El registro p&uacute;blico todav&iacute;a est&aacute; cerrado.</p>
+        @endif
     </section>
 @endsection

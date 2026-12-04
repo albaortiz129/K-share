@@ -7,6 +7,9 @@ use App\Http\Controllers\ControladorMensajes;
 use App\Http\Controllers\ControladorIntercambios;
 use App\Http\Controllers\ControladorUsuarios;
 use App\Http\Controllers\ControladorFavoritos;
+use App\Http\Controllers\ControladorSoporte;
+use App\Http\Controllers\ControladorRecuperacion;
+use App\Http\Middleware\RegistroAbierto;
 use Illuminate\Support\Facades\Route;
 
 // Pagina principal de la web.
@@ -17,8 +20,17 @@ Route::get('/', [ControladorInicio::class, 'index'])->name('home');
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'cuenta.formulario-acceso', ['registering' => false])->name('login');
     Route::post('/login', [ControladorAutenticacion::class, 'login'])->middleware('throttle:10,1')->name('login.store');
-    Route::view('/registro', 'cuenta.formulario-acceso', ['registering' => true])->name('register');
-    Route::post('/registro', [ControladorAutenticacion::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+    Route::middleware(RegistroAbierto::class)->group(function () {
+        Route::view('/registro', 'cuenta.formulario-acceso', ['registering' => true])->name('register');
+        Route::post('/registro', [ControladorAutenticacion::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+    });
+
+    Route::view('/recuperar-contrasena', 'cuenta.recuperar-contrasena')->name('password.request');
+    Route::post('/recuperar-contrasena', [ControladorRecuperacion::class, 'solicitar'])
+        ->middleware('throttle:5,1,solicitar-clave')->name('password.email');
+    Route::get('/restablecer-contrasena', [ControladorRecuperacion::class, 'formulario'])->name('password.reset');
+    Route::post('/restablecer-contrasena', [ControladorRecuperacion::class, 'restablecer'])
+        ->middleware('throttle:5,1,restablecer-clave')->name('password.update');
 });
 
 Route::post('/logout', [ControladorAutenticacion::class, 'logout'])->middleware('auth')->name('logout');
@@ -41,7 +53,8 @@ Route::get('/listings', [ControladorAnuncios::class, 'index'])->name('listings.i
 Route::get('/listings/create', [ControladorAnuncios::class, 'create'])->middleware('auth')->name('listings.create');
 
 // POST /listings guarda el anuncio en la base de datos.
-Route::post('/listings', [ControladorAnuncios::class, 'store'])->middleware('auth')->name('listings.store');
+Route::post('/listings', [ControladorAnuncios::class, 'store'])
+    ->middleware(['auth', 'throttle:10,1,publicar-anuncio'])->name('listings.store');
 
 // Gestion privada. La ruta fija va antes de /listings/{listing}.
 Route::middleware('auth')->group(function () {
@@ -60,7 +73,8 @@ Route::get('/listings/{listing}', [ControladorAnuncios::class, 'show'])->name('l
 // Rutas de tradeos.
 Route::get('/trades', [ControladorIntercambios::class, 'index'])->name('trades.index');
 Route::get('/trades/create', [ControladorIntercambios::class, 'create'])->middleware('auth')->name('trades.create');
-Route::post('/trades', [ControladorIntercambios::class, 'store'])->middleware('auth')->name('trades.store');
+Route::post('/trades', [ControladorIntercambios::class, 'store'])
+    ->middleware(['auth', 'throttle:10,1,publicar-intercambio'])->name('trades.store');
 Route::middleware('auth')->group(function () {
     Route::get('/trades/mine', [ControladorIntercambios::class, 'mine'])->name('trades.mine');
     Route::patch('/trades/{trade}/availability', [ControladorIntercambios::class, 'updateAvailability'])
@@ -74,6 +88,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/mensajes/{recipient}/leidos', [ControladorMensajes::class, 'markRead'])->name('messages.read');
     Route::post('/mensajes/{recipient}', [ControladorMensajes::class, 'store'])
         ->middleware('throttle:20,1')->name('messages.store');
+    Route::get('/soporte/chat', [ControladorSoporte::class, 'historial'])->name('support.chat');
+    Route::post('/soporte/chat', [ControladorSoporte::class, 'enviar'])
+        ->middleware('throttle:5,1,soporte')->name('support.send');
 });
 
 // Paginas informativas que se abren desde el footer.

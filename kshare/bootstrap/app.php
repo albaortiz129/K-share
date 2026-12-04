@@ -14,5 +14,6 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Los enlaces de recuperacion no deben quedar en los datos antiguos del formulario.
+        $exceptions->dontFlash(['token']);
     })->create();

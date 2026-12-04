@@ -24,6 +24,9 @@ return [
 
     'support' => [
         'address' => env('SUPPORT_EMAIL'),
+        'admin_id' => env('SUPPORT_ADMIN_USER_ID'),
+        'telegram_token' => env('SUPPORT_TELEGRAM_BOT_TOKEN'),
+        'telegram_chat_id' => env('SUPPORT_TELEGRAM_CHAT_ID'),
     ],
 
     'ses' => [

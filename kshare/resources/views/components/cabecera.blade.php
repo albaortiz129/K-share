@@ -31,10 +31,9 @@
                         class="boton-accion">
                         Iniciar sesión
                     </a>
-                    <a href="{{ route('register') }}"
-                        class="boton-accion">
-                        Regístrate
-                    </a>
+                    @if (config('kshare.registro_abierto'))
+                        <a href="{{ route('register') }}" class="boton-accion">Reg&iacute;strate</a>
+                    @endif
                 </div>
             @endguest
 

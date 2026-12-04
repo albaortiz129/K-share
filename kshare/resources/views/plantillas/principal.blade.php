@@ -28,6 +28,7 @@
 
     {{-- Pie de pagina comun --}}
     @include('components.pie-de-pagina')
+    @include('components.chat-soporte')
 </body>
 
 </html>
