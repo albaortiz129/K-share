@@ -5,17 +5,17 @@
 @section('contenido')
     <section class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <h1 class="font-bold text-[#8f4659]">{{ $managing ? 'Mis intercambios' : 'Tradeos' }}</h1>
+            <h1 class="titulo-pagina">{{ $managing ? 'Mis intercambios' : 'Tradeos' }}</h1>
             <div class="flex flex-wrap items-center gap-3">
                 @auth
                     <a href="{{ route($managing ? 'trades.index' : 'trades.mine') }}"
-                        class="boton-accion">
+                        class="boton-accion boton-secundario">
                         {{ $managing ? 'Ver tradeos' : 'Mis intercambios' }}
                     </a>
                 @endauth
                 <a href="{{ route('trades.create') }}"
                     class="boton-accion">
-                    Publicar intercambio
+                    <span class="icono interfaz-anadir" aria-hidden="true"></span> Publicar intercambio
                 </a>
             </div>
         </div>
@@ -47,10 +47,10 @@
                         <div class="grid grid-cols-2 gap-3">
                             @foreach (['have' => 'Ofrezco', 'want' => 'Busco'] as $side => $label)
                                 <div class="min-w-0">
-                                    <h3 class="mb-1.5 font-bold {{ $side === 'have' ? 'text-[#8f4659]' : 'text-[#28647a]' }}">
+                                    <h3 class="mb-2 w-fit rounded-sm px-2 py-0.5 font-bold {{ $side === 'have' ? 'bg-[#fce6ed] text-[#743647]' : 'bg-[#e2f2f6] text-[#245567]' }}">
                                         {{ $label }}
                                     </h3>
-                                    <div class="mb-2 grid aspect-[3/4] max-w-36 place-items-center overflow-hidden rounded-md bg-[#faf2f4]">
+                                    <div class="mb-2 grid aspect-[3/4] place-items-center overflow-hidden rounded-md {{ $side === 'have' ? 'bg-[#faf2f4]' : 'bg-[#eff7fa]' }}">
                                         @if ($trade->{$side . '_image'})
                                             <img src="{{ $trade->{$side . '_image'} }}" alt="{{ $trade->{$side . '_idol'} }}"
                                                 class="h-full w-full object-contain" loading="lazy" referrerpolicy="no-referrer">

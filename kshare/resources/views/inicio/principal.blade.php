@@ -1,73 +1,60 @@
-{{-- Pagina principal / mercado --}}
 @extends('plantillas.principal')
 
 @section('titulo', 'K-Share')
 
 @section('contenido')
-    {{-- Contenedor general del inicio. Aqui se define el fondo y el color principal. --}}
-    <section class="text-[#8f4659]">
-        <div class="mx-auto max-w-[1200px] px-4 pt-12 pb-10 sm:px-8 sm:pt-[70px]">
+    <section class="banda-mercado border-b border-[#f1e5e8]" aria-labelledby="titulo-mercado">
+        <div class="mx-auto grid max-w-[1200px] gap-6 px-4 py-8 sm:px-8 sm:py-11 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div class="min-w-0">
+                <h1 id="titulo-mercado" class="titulo-pagina">Mercado de photocards</h1>
+                <p class="mt-2 text-[#5c4046]">Encuentra la photocard de tu bias y completa tu colecci&oacute;n.</p>
 
-            {{-- Hero: primera parte que ve el usuario al entrar en la web. --}}
-            <div style="max-width: 600px;">
-                <h1 style="font-weight: 700; margin-bottom: 20px;">Intercambia y
-                    encuentra esa
-                    photocard de tu bias</h1>
-                <p style="color: #5c4046;">Intercambia, compra o vende photocards de K-pop y completa tu colecci&oacute;n.</p>
-
-                {{-- Botones principales del hero. --}}
-                <div class="mt-6 flex flex-wrap gap-3">
-                    {{-- Lleva a la pagina de tradeos para ver/intercambiar cartas. --}}
-                    <a href="{{ route('trades.index') }}"
-                        class="boton-accion">
-                        Empezar a intercambiar
-                    </a>
-
-                    {{-- Lleva al formulario para crear un anuncio. --}}
-                    <a href="{{ route('listings.create') }}"
-                        class="boton-accion">
-                        Crea tu propio anuncio
-                    </a>
-                </div>
+                {{-- Comparte la busqueda y los resultados con la pagina de anuncios. --}}
+                <form action="{{ route('listings.index') }}" method="GET" role="search" class="busqueda-mercado mt-5">
+                    <label class="sr-only" for="buscar-mercado">Buscar photocards</label>
+                    <input id="buscar-mercado" type="search" name="q" maxlength="100"
+                        placeholder="Idol, grupo o &aacute;lbum" class="campo-mercado">
+                    <button type="submit" class="boton-accion">
+                        <span class="icono interfaz-buscar" aria-hidden="true"></span> Buscar
+                    </button>
+                </form>
             </div>
 
-            {{-- Novedades: muestra los ultimos anuncios publicados por los usuarios. --}}
-            <section style="margin-top: 120px;">
-                {{-- Cabecera de la seccion de novedades. --}}
-                <div
-                    style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 36px;">
-                    <div>
-                        <h2 style="font-weight: 700; margin: 0 0 8px;">Novedades</h2>
-                        <p style="color: #3f3034; margin: 0;">&Uacute;ltimos anuncios publicados</p>
-                    </div>
-
-                    {{-- Enlace a la pagina completa de anuncios. --}}
-                    <a href="{{ route('listings.index') }}"
-                        class="boton-accion">
-                        Ver todo &rarr;
-                    </a>
-                </div>
-
-                {{-- Si no hay anuncios en la base de datos, se muestra este estado vacio. --}}
-                @if ($latestListings->isEmpty())
-                    <div
-                        style="border: 2px dashed #ffb6c8; border-radius: 28px; background-color: #fffafb; padding: 48px 24px; text-align: center; color: #8f4659;">
-                        <h3 style="font-weight: 700; margin: 0 0 8px;">Todav&iacute;a no hay anuncios</h3>
-                        <p style="color: #5c4046; margin: 0 0 22px;">Cuando alguien publique una photocard,
-                            aparecer&aacute; aqu&iacute;.</p>
-                        <a href="{{ route('listings.create') }}"
-                            class="boton-accion">
-                            Crear anuncio
-                        </a>
-                    </div>
-                @else
-                    <div class="cuadricula-anuncios">
-                        @foreach ($latestListings as $listing)
-                            <x-tarjeta-anuncio :listing="$listing" :novedad="true" />
-                        @endforeach
-                    </div>
-                @endif
-            </section>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ route('trades.index') }}" class="boton-accion boton-secundario">
+                    <span class="icono interfaz-intercambiar" aria-hidden="true"></span> Empezar a intercambiar
+                </a>
+                <a href="{{ route('listings.create') }}" class="boton-accion">
+                    <span class="icono interfaz-anadir" aria-hidden="true"></span> Crear anuncio
+                </a>
+            </div>
         </div>
+    </section>
+
+    <section class="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 sm:py-11" aria-labelledby="titulo-novedades">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <h2 id="titulo-novedades" class="titulo-seccion">Novedades</h2>
+                <p class="mt-1 text-[#5c4046]">&Uacute;ltimos anuncios publicados</p>
+            </div>
+            <a href="{{ route('listings.index') }}" class="enlace-accion">
+                Ver todos los anuncios <span class="icono interfaz-derecha" aria-hidden="true"></span>
+            </a>
+        </div>
+
+        @if ($latestListings->isEmpty())
+            <div class="estado-vacio">
+                <span class="icono interfaz-cartas" aria-hidden="true"></span>
+                <h3 class="font-bold">Todav&iacute;a no hay anuncios</h3>
+                <p class="text-[#5c4046]">Publica la primera photocard del Mercado.</p>
+                <a href="{{ route('listings.create') }}" class="boton-accion mt-2">Crear anuncio</a>
+            </div>
+        @else
+            <div class="cuadricula-anuncios">
+                @foreach ($latestListings as $listing)
+                    <x-tarjeta-anuncio :listing="$listing" :novedad="true" />
+                @endforeach
+            </div>
+        @endif
     </section>
 @endsection

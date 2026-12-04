@@ -16,7 +16,8 @@
     <div class="relative">
         <a href="{{ $enlace }}" class="block aspect-[4/5] overflow-hidden rounded-md bg-[#f6eff1]">
             <img src="{{ $foto }}" alt="{{ $titulo }}" loading="lazy"
-                class="block h-full w-full object-contain">
+                referrerpolicy="no-referrer"
+                class="block h-full w-full object-contain {{ $imagen ? '' : 'p-6' }}">
         </a>
         <x-boton-favorito :listing="$listing" :saved="(bool) $listing->favorite_id" imagen="fav_anuncios.svg" class="absolute top-1 right-1" />
     </div>
@@ -25,7 +26,7 @@
         <{{ $encabezado }} class="font-bold break-words text-[#1f171a]">
             <a href="{{ $enlace }}" class="line-clamp-2 hover:underline">{{ $titulo }}</a>
         </{{ $encabezado }}>
-        <p class="mt-1 line-clamp-2 break-words text-[#5c4046]">
+        <p class="mt-1 line-clamp-2 break-words text-sm text-[#5c4046]">
             {{ $carta?->group_name ?? 'K-Share' }} &middot; {{ $carta?->album_era ?? 'Era sin indicar' }}
         </p>
 
@@ -34,11 +35,11 @@
         @endif
 
         <div class="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 pt-3">
-            <strong class="min-w-0 font-bold break-words text-[#8f4659]">
+            <strong class="min-w-0 font-bold break-words text-[#743647] tabular-nums">
                 {{ number_format($listing->price, 2, ',', '.') }} <span>{{ $listing->currency }}</span>
             </strong>
             @if ($carta?->rarity)
-                <span class="max-w-full truncate rounded-full bg-[#fce6ed] px-2 py-0.5 font-bold text-[#743647]"
+                <span class="max-w-full truncate rounded-full bg-[#fce6ed] px-2 py-0.5 text-xs font-bold text-[#743647]"
                     title="{{ $carta->rarity }}">{{ $carta->rarity }}</span>
             @endif
         </div>

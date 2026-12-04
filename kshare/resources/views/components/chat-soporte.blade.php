@@ -1,8 +1,8 @@
 <details data-chat-soporte class="group fixed right-4 bottom-4 z-40">
-    <summary class="boton-accion list-none gap-2 shadow-md [&::-webkit-details-marker]:hidden">
+    <summary class="boton-accion h-11 min-w-11 list-none gap-2 shadow-md max-sm:px-0 sm:h-auto [&::-webkit-details-marker]:hidden">
         <img src="{{ asset('imagenes/chat.svg') }}" alt="" width="20" height="20" class="size-5 brightness-0 invert">
-        <span class="group-open:hidden">Ayuda</span>
-        <span class="hidden group-open:inline">Cerrar ayuda</span>
+        <span class="sr-only group-open:hidden sm:not-sr-only">Ayuda</span>
+        <span class="sr-only hidden group-open:inline sm:not-sr-only">Cerrar ayuda</span>
     </summary>
     <section aria-labelledby="titulo-chat-soporte" class="panel-soporte absolute right-0 bottom-full mb-3 flex flex-col overflow-y-auto rounded-lg border border-[#f1e5e8] bg-white shadow-lg">
         <h2 id="titulo-chat-soporte" class="border-b border-[#f1e5e8] bg-marco px-4 py-3 font-bold text-[#8f4659]">Soporte de K-Share</h2>

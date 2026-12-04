@@ -6,23 +6,22 @@
 @section('contenido')
     <section class="px-4 py-8 text-[#8f4659] sm:px-8 sm:py-12">
         <div class="mx-auto max-w-[1200px]">
-            {{-- Cabecera de la pagina de anuncios. --}}
-            <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 34px;">
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 class="mb-2 font-bold">Anuncios</h1>
-                    <p style="color: #5c4046; margin: 0;">Photocards que la comunidad tiene a la venta.</p>
+                    <h1 class="titulo-pagina">Anuncios</h1>
+                    <p class="mt-2 text-[#5c4046]">Photocards que la comunidad tiene a la venta.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
                     @auth
                         <a href="{{ route('listings.mine') }}"
-                            class="boton-accion">
+                            class="boton-accion boton-secundario">
                             Mis anuncios
                         </a>
                     @endauth
                     <a href="{{ route('listings.create') }}"
                         class="boton-accion">
-                        Crear anuncio
+                        <span class="icono interfaz-anadir" aria-hidden="true"></span> Crear anuncio
                     </a>
                 </div>
             </div>
@@ -33,11 +32,11 @@
                 <label class="grid min-w-0 gap-1 font-bold">
                     Buscar photocards
                     <input type="search" name="q" value="{{ $search }}" maxlength="100" placeholder="Idol, grupo o &aacute;lbum"
-                        class="h-10 w-full rounded-md border border-[#c99eaa] bg-white px-3 font-normal text-[#3f3034]">
+                        class="campo-mercado">
                 </label>
                 <label class="grid min-w-0 gap-1 font-bold">
                     Grupo
-                    <select name="group" class="h-10 w-full rounded-md border border-[#c99eaa] bg-white px-2 font-normal text-[#3f3034]">
+                    <select name="group" class="campo-mercado">
                         <option value="">Todos los grupos</option>
                         @foreach ($groups as $option)
                             <option value="{{ $option }}" @selected($group === $option)>{{ $option }}</option>
@@ -46,17 +45,18 @@
                 </label>
                 <label class="grid min-w-0 gap-1 font-bold">
                     Ordenar por
-                    <select name="sort" class="h-10 w-full rounded-md border border-[#c99eaa] bg-white px-2 font-normal text-[#3f3034]">
+                    <select name="sort" class="campo-mercado">
                         <option value="recent" @selected($sort === 'recent')>M&aacute;s recientes</option>
                         <option value="price_asc" @selected($sort === 'price_asc')>Menor precio</option>
                         <option value="price_desc" @selected($sort === 'price_desc')>Mayor precio</option>
                     </select>
                 </label>
                 <div class="flex flex-wrap items-center gap-3">
-                    <button type="submit"
-                        class="boton-accion">Buscar</button>
+                    <button type="submit" class="boton-accion">
+                        <span class="icono interfaz-buscar" aria-hidden="true"></span> Buscar
+                    </button>
                     @if ($filters)
-                        <a href="{{ route('listings.index') }}" class="boton-accion">Limpiar</a>
+                        <a href="{{ route('listings.index') }}" class="boton-accion boton-secundario">Limpiar</a>
                     @endif
                 </div>
             </form>
@@ -69,11 +69,12 @@
                     <p class="mt-1 text-[#5c4046]">Prueba con otros filtros o busca otra photocard.</p>
                 </div>
             @elseif ($listings->isEmpty())
-                <div style="border: 2px dashed #ffb6c8; border-radius: 30px; background-color: #fffafb; padding: 58px 26px; text-align: center; box-shadow: 0 18px 35px rgba(143, 70, 89, 0.08);">
-                    <h2 style="font-weight: 700; margin: 0 0 10px;">Todav&iacute;a no hay anuncios</h2>
-                    <p style="color: #5c4046; margin: 0 0 24px;">Publica la primera photocard y aparecer&aacute; aqu&iacute;.</p>
+                <div class="estado-vacio">
+                    <span class="icono interfaz-cartas" aria-hidden="true"></span>
+                    <h2 class="font-bold">Todav&iacute;a no hay anuncios</h2>
+                    <p class="text-[#5c4046]">Publica la primera photocard del Mercado.</p>
                     <a href="{{ route('listings.create') }}"
-                        class="boton-accion">
+                        class="boton-accion mt-2">
                         Crear anuncio
                     </a>
                 </div>

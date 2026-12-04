@@ -9,6 +9,7 @@
 
     {{-- Cada vista puede cambiar el titulo con @section('titulo', '...') --}}
     <title>@yield('titulo', 'K-Share')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('imagenes/logo.svg') }}">
 
     {{-- Token de seguridad para formularios y peticiones POST --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -17,12 +18,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex min-h-screen flex-col overflow-x-hidden bg-white font-sans texto-uniforme">
+<body class="flex min-h-screen flex-col bg-white font-sans texto-uniforme">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     {{-- Cabecera comun: logo, menu y botones de autenticacion --}}
     @include('components.cabecera')
 
     {{-- Aqui se inserta el contenido concreto de cada pagina --}}
-    <main class="flex-grow">
+    <main id="contenido-principal" class="min-w-0 flex-grow" tabindex="-1">
         @yield('contenido')
     </main>
 

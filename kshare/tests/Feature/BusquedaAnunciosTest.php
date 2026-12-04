@@ -12,6 +12,14 @@ class BusquedaAnunciosTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_market_form_submits_to_listing_search(): void
+    {
+        $this->withoutVite()->get(route('home'))->assertOk()
+            ->assertSee('<form action="' . route('listings.index') . '" method="GET" role="search"', false)
+            ->assertSee('id="buscar-mercado" type="search" name="q"', false);
+    }
+
+
     public function test_search_combines_terms_and_excludes_sold_cards(): void
     {
         $seller = User::factory()->create();
